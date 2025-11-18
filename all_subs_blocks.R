@@ -32,9 +32,12 @@ mother_dfa <- read_csv(paste0("/Users/ali/Documents/Experiment/dfa-blocks.csv"))
 dfa <- mother_dfa
 
 
-fig <- ggplot(dfa, aes(x = slider_time.response, y = rt_h)) +
+fig <- ggplot(subset(dfa, task == 'n-back' & !is.na(effort_dt) & !is.na(beta_dt)),
+              aes(x = effort_dt, y = theta_beta)) +
+  geom_point(alpha = 0.6, color = "black") +
   stat_smooth(method = "lm", formula = y ~ poly(x, 1), se = TRUE) +
-  geom_point(position = position_jitter(width = 0.1), alpha = 0.2) +
+
+
   
   # Add mean ± SE line automatically
   #stat_summary(fun = mean, geom = "line", aes(group = strategy), size = 1) +
@@ -56,8 +59,8 @@ fig <- ggplot(dfa, aes(x = slider_time.response, y = rt_h)) +
   ) +
   facet_wrap(~strategy) +
   labs(
-    x = "Reported Effort",
-    y = "Hits' RT (sec)"
+    x = "Adjusted Reported Effort",
+    y = "Amplitude (%)"
   )
 
 fig
@@ -403,11 +406,21 @@ summary(model)
 ##phenomenology-----
 dfa <- mother_dfa
 dfa <- dfa[!is.na(dfa$lagged_score), ]
+dfa <- dfa[!is.na(dfa$ps), ]
+dfa <- dfa[!is.na(dfa$p3a), ]
+dfa <- dfa[!is.na(dfa$alpha), ]
+dfa <- dfa[!is.na(dfa$theta), ]
+dfa <- dfa[!is.na(dfa$beta), ]
 
 dfa$valence_dt <- dfa$slider_valenc.response - lm(slider_valenc.response ~ 0 +  n_block + score  + lagged_score  , data = dfa)$fitted.values
 dfa$arousal_dt <- dfa$slider_arous.response - lm(slider_arous.response ~ 0 + n_block + score + lagged_score , data = dfa)$fitted.values
 dfa$effort_dt <- dfa$slider_effort.response - lm(slider_effort.response ~ 0 + n_block + score  + lagged_score , data = dfa)$fitted.values
-
+dfa$ps_dt <- dfa$ps - lm(ps ~ 0 + n_block + score  + lagged_score , data = dfa)$fitted.values
+dfa$p3a_dt <- dfa$p3a - lm(p3a ~ 0 + n_block + score  + lagged_score , data = dfa)$fitted.values
+dfa$alpha_dt <- dfa$alpha - lm(alpha ~ 0 + n_block + score  + lagged_score , data = dfa)$fitted.values
+dfa$theta_dt <- dfa$theta - lm(theta ~ 0 + n_block + score  + lagged_score , data = dfa)$fitted.values
+dfa$beta_dt <- dfa$beta - lm(beta ~ 0 + n_block + score  + lagged_score , data = dfa)$fitted.values
+dfa$theta_beta_dt <-dfa$theta_dt/dfa$beta_dt
 
 dfa_nofail <- dfa[dfa$m_correct <= dfa$score, ] # Remove rows where m_correct > score
 

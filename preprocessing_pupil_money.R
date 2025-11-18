@@ -11,7 +11,7 @@ library(readr)
 
 
 # adding the pariticipants info -------
-sub_list <- data.frame(sub = 'sub05',strategy = 'rolling')
+sub_list <- data.frame(sub = 'sub10',strategy = 'rolling')
 
 
 
@@ -28,8 +28,10 @@ for (isub in 1:nrow(sub_list)){
   viewing_distance <- 80 #cm to monitor
   
   # importing time, pupil, coordinates ------
-  dfp <- data.frame(time = dat$raw$time, psl = dat$raw$psl, xl_deg = dat$raw$xpl/viewing_distance, yl_deg = dat$raw$ypl/viewing_distance,
-                    psr = dat$raw$psr, xr_deg = dat$raw$xpr/viewing_distance, yr_deg = dat$raw$ypr/viewing_distance)
+  dfp <- data.frame(time = dat$raw$time, psl = dat$raw$psl, xl_deg = dat$raw$xpl/viewing_distance, yl_deg = dat$raw$ypl/viewing_distance,psr = dat$raw$psr, xr_deg = dat$raw$xpr/viewing_distance, yr_deg = dat$raw$ypr/viewing_distance)
+  
+  # if only one eye
+  #dfp <- data.frame(time = dat$raw$time, ps = dat$raw$ps, x_deg = dat$raw$xp/viewing_distance, y_deg = dat$raw$yp/viewing_distance)
   
   # Events -------
   dfp <- merge(dat$msg, dfp, by = "time", all = TRUE)
