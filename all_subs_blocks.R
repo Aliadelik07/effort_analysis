@@ -1461,4 +1461,30 @@ print(p)
 ggsave("/Users/ali/Desktop/Figures_/leontief_data_2_3.png", plot = p, width = 10, height = 6, dpi = 300)
 
 
-#
+# --------------- bits -------------
+# Integer values of x
+x <- 1:4
+
+# Functions
+y1 <- log2(2 * x)
+y2 <- log2(2 * factorial(x))
+
+# Plot without default x-axis
+plot(x, y1, type = "l", lwd = 2,
+     xlab = "Cognitive load",
+     ylab = "Bits / Trial",
+     ylim = range(c(y1, y2)),
+     col = "blue",
+     xaxt = "n")
+
+# Add clean integer axis
+axis(1, at = 1:4, labels = 1:4)
+
+lines(x, y2, lwd = 2, col = "red")
+
+legend("topleft",
+       legend = c(expression("Rolling: " ~ log[2](2 * (x~"!"))),
+                  expression("Static: "  ~ log[2](2 * x))),
+       col = c("red","blue" ),
+       lwd = 3,
+       bty = "n")
